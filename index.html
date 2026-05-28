@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hero Parallax</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<!-- FLOATING ACTION BUTTONS -->
+<div class="floating-actions">
+    <a href="#" class="floating-btn whatsapp-btn" aria-label="WhatsApp">
+        <img src="assets/14.svg" alt="WhatsApp">
+    </a>
+    <a href="#donar" class="floating-btn donate-btn" aria-label="Donar">
+        <img src="assets/15.svg" alt="Donar">
+    </a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-paw">🐾</div>
+    Refugio
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Inicio</a></li>
+    <li><a href="pets.html">Adoptar</a></li>
+    <li><a href="shop.html">Tienda</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <a href="#donar" class="nav-donar">Donar 🤍</a>
+</nav>
+
+<!-- ========================= HERO ========================= -->
+<section id="hero" class="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-blob hero-blob-3"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-dots-left"></div>
+
+  <div class="hero-top">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Refugio de animales · Lima
+    </div>
+    <h1 class="hero-title">
+      Solo buscan<br><em>un hogar</em>
+    </h1>
+    <p class="hero-sub">
+      Cada animal que rescatamos tiene una historia.
+      Dales una segunda oportunidad — adopta,
+      apadrina o apoya desde donde estés.
+    </p>
+    <div class="hero-actions">
+      <a href="pets.html" class="btn-primary">Ver mascotas en adopción ↗</a>
+      <a href="#" class="btn-secondary">Formulario de adopción</a>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-image-frame">
+      <img
+        src="assets/fondos.jpg"
+        alt="Animales del refugio"
+        onerror="this.style.background='var(--gradient-card-bg)';this.removeAttribute('src')"
+      >
+      <div class="hero-float-card card-1">
+        <div class="float-icon green">🐶</div>
+        <div class="float-card-text">
+          4 000+ vidas salvadas
+          <small>y contando...</small>
+        </div>
+      </div>
+      <div class="hero-float-card card-2">
+        <div class="float-icon purple">🤍</div>
+        <div class="float-card-text">
+          100% al refugio
+          <small>Cada compra importa</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats-bar">
+    <div class="hero-stat">
+      <strong>4k+</strong>
+      <span>Vidas salvadas</span>
+    </div>
+    <div class="hero-stat">
+      <strong>100%</strong>
+      <span>Fondos al refugio</span>
+    </div>
+    <div class="hero-stat">
+      <strong>∞</strong>
+      <span>Impacto real</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PET STORIES ========================= -->
+<section id="historia" class="pet-stories">
+  <div class="pet-stories-inner">
+
+    <div class="pet-stories-header reveal-section">
+      <span class="section-badge">Historias reales</span>
+      <h2 class="section-title">Cada rescate<br><em>cambia todo</em></h2>
+      <p class="section-sub">
+        Detrás de cada animal hay un antes y un después.
+        Tu apoyo hace posible esta transformación.
+      </p>
+    </div>
+
+    <div class="pet-cards">
+      <article class="pet-card reveal-card" style="transition-delay: 0ms">
+        <div class="pet-card-img">
+          <img src="assets/antes.png" alt="Mascota antes del rescate"
+            onerror="this.style.background='var(--gradient-card-bg)';this.removeAttribute('src')">
+          <span class="pet-label before">Antes</span>
+          <div class="pet-card-icon">😔</div>
+        </div>
+        <div class="pet-card-body">
+          <h2>Pasaba sus días<br>sola y asustada</h2>
+          <p>Vivía escondiéndose de las personas,
+            buscando comida entre la basura y
+            durmiendo en lugares peligrosos.</p>
+        </div>
+      </article>
+
+      <article class="pet-card reveal-card" style="transition-delay: 120ms">
+        <div class="pet-card-img">
+          <img src="assets/despues.png" alt="Mascota después del rescate"
+            onerror="this.style.background='linear-gradient(135deg,#d0f0e4,#a8e6ce)';this.removeAttribute('src')">
+          <span class="pet-label after">Después</span>
+          <div class="pet-card-icon">🥰</div>
+        </div>
+        <div class="pet-card-body">
+          <h2>Ahora duerme<br>segura y feliz</h2>
+          <p>Gracias a los cuidados y al cariño recibido,
+            volvió a confiar y a disfrutar
+            de una vida tranquila y plena.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="pet-connector">
+      <div class="pet-connector-line"></div>
+      <div class="pet-connector-pill">💜 Tu adopción escribe esta historia</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================= CONTENT SECTION ========================= -->
+<section id="adoptar" class="content-section reveal-section">
+
+    <div class="section-heading">
+        <span class="section-badge">Adopta una vida</span>
+        <h1>Ellos te necesitan</h1>
+        <p>Conoce a nuestros peluditos y encuentra
+            a ese amigo que cambiará tu vida para siempre.</p>
+        <div class="section-buttons">
+            <a href="pets.html" class="primary-btn">Ver más mascotas</a>
+            <a href="#" class="secondary-btn">Formulario de adopción</a>
+        </div>
+    </div>
+
+    <div class="carousel-track">
+        <div class="group">
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet1.png" alt="Luna"><h3>Luna</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet2.png" alt="Max"><h3>Max</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet3.png" alt="Nina"><h3>Nina</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet4.png" alt="Toby"><h3>Toby</h3><a href="pets.html">Conóceme</a></article>
+        </div>
+        <div class="group" aria-hidden="true">
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet1.png" alt=""><h3>Luna</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet2.png" alt=""><h3>Max</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet3.png" alt=""><h3>Nina</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet4.png" alt=""><h3>Toby</h3><a href="pets.html">Conóceme</a></article>
+        </div>
+        <div class="group" aria-hidden="true">
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet1.png" alt=""><h3>Luna</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet2.png" alt=""><h3>Max</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet3.png" alt=""><h3>Nina</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet4.png" alt=""><h3>Toby</h3><a href="pets.html">Conóceme</a></article>
+        </div>
+        <div class="group" aria-hidden="true">
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet1.png" alt=""><h3>Luna</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet2.png" alt=""><h3>Max</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet3.png" alt=""><h3>Nina</h3><a href="pets.html">Conóceme</a></article>
+            <article class="pet-carousel-card"><div class="card-glow"></div><img src="assets/pet4.png" alt=""><h3>Toby</h3><a href="pets.html">Conóceme</a></article>
+        </div>
+    </div>
+
+    <img src="assets/banco.png" class="carrusel-bg">
+</section>
+
+<!-- ========================= NUESTRA HISTORIA ========================= -->
+<section id="nosotros" class="historia-section">
+    <div class="historia-inner reveal-section">
+        <div class="historia-grid">
+            <div class="historia-text">
+                <span class="historia-badge">Nuestra historia</span>
+                <h2 class="historia-titulo">Nacimos del amor,<br>no del deber</h2>
+                <p class="historia-lead">
+                    Todo comenzó en 2014 con una perrita llamada Canela y
+                    una familia que decidió que no podía mirar hacia otro lado.
+                </p>
+                <p class="historia-body">
+                    Lo que empezó como un pequeño espacio temporal en
+                    un garage se convirtió en el hogar transitorio de más de
+                    4.000 animales. Hoy somos un equipo de voluntarios,
+                    veterinarios y familias unidas por la misma convicción:
+                    cada vida importa, sin excepción.
+                </p>
+                <div class="historia-stats">
+                    <div class="stat-item"><span class="stat-num">4.200+</span><span class="stat-label">Animales rescatados</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item"><span class="stat-num">10 años</span><span class="stat-label">De amor constante</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item"><span class="stat-num">320+</span><span class="stat-label">Voluntarios activos</span></div>
+                </div>
+            </div>
+            <div class="historia-visual">
+                <div class="historia-img-wrap">
+                    <div class="historia-glow"></div>
+                    <img src="assets/11.png" alt="Voluntaria abrazando a un perro rescatado" class="historia-img"
+                        onerror="this.style.background='linear-gradient(135deg,#ece9f6,#d8d3f0)';this.removeAttribute('src')">
+                    <div class="historia-img-caption"><span>Lima, Perú · 2024</span></div>
+                </div>
+                <div class="historia-floating-card">
+                    <span class="floating-emoji">🐾</span>
+                    <div><strong>Canela</strong><span>La que lo inició todo</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================= DONAR ========================= -->
+<section id="donar" class="donar-section">
+    <div class="donar-blob donar-blob-1"></div>
+    <div class="donar-blob donar-blob-2"></div>
+    <div class="donar-inner reveal-section">
+        <div class="donar-heading">
+            <span class="donar-badge">Haz la diferencia hoy</span>
+            <h2 class="donar-titulo">Tu ayuda<br>salva vidas reales</h2>
+            <p class="donar-sub">Cada sol que donas se convierte en alimento, medicina
+                y un techo para quien más lo necesita.</p>
+        </div>
+        <div class="donar-cards">
+            <div class="qr-card">
+                <div class="qr-card-glow"></div>
+                <p class="qr-card-label">Escanea y dona ahora</p>
+                <div class="qr-placeholder">
+                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="10" width="40" height="40" rx="6" fill="#1e1d2a" opacity=".9"/>
+                        <rect x="18" y="18" width="24" height="24" rx="3" fill="white"/>
+                        <rect x="22" y="22" width="16" height="16" rx="2" fill="#1e1d2a"/>
+                        <rect x="70" y="10" width="40" height="40" rx="6" fill="#1e1d2a" opacity=".9"/>
+                        <rect x="78" y="18" width="24" height="24" rx="3" fill="white"/>
+                        <rect x="82" y="22" width="16" height="16" rx="2" fill="#1e1d2a"/>
+                        <rect x="10" y="70" width="40" height="40" rx="6" fill="#1e1d2a" opacity=".9"/>
+                        <rect x="18" y="78" width="24" height="24" rx="3" fill="white"/>
+                        <rect x="22" y="82" width="16" height="16" rx="2" fill="#1e1d2a"/>
+                        <rect x="56" y="10" width="8" height="8" rx="2" fill="#6d4cff" opacity=".8"/>
+                        <rect x="10" y="56" width="8" height="8" rx="2" fill="#6d4cff" opacity=".8"/>
+                        <rect x="56" y="56" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="70" y="56" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="84" y="56" width="8" height="8" rx="2" fill="#6d4cff" opacity=".8"/>
+                        <rect x="56" y="70" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="70" y="70" width="8" height="8" rx="2" fill="#6d4cff" opacity=".6"/>
+                        <rect x="84" y="70" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="56" y="84" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="70" y="84" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                        <rect x="84" y="84" width="8" height="8" rx="2" fill="#6d4cff" opacity=".8"/>
+                        <rect x="24" y="56" width="8" height="8" rx="2" fill="#6d4cff" opacity=".6"/>
+                        <rect x="38" y="56" width="8" height="8" rx="2" fill="#1e1d2a"/>
+                    </svg>
+                </div>
+                <div class="qr-methods">
+                    <span class="qr-method yape">Yape</span>
+                    <span class="qr-method plin">Plin</span>
+                    <span class="qr-method banco">BCP · 123-456-789</span>
+                </div>
+                <p class="qr-message">"Con S/20 alimentamos a un animal durante una semana."</p>
+            </div>
+            <div class="impacto-cards">
+                <div class="impacto-item"><span class="impacto-icon">🍖</span><div><strong>S/ 20</strong><span>Una semana de alimento</span></div></div>
+                <div class="impacto-item"><span class="impacto-icon">💉</span><div><strong>S/ 50</strong><span>Vacuna completa</span></div></div>
+                <div class="impacto-item"><span class="impacto-icon">🏥</span><div><strong>S/ 120</strong><span>Consulta veterinaria</span></div></div>
+                <div class="impacto-item"><span class="impacto-icon">🏠</span><div><strong>S/ 300</strong><span>Un mes de hospedaje</span></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================= TIENDA ========================= -->
+<section id="tienda" class="tienda-section">
+    <div class="tienda-inner reveal-section">
+        <div class="tienda-header">
+            <span class="tienda-badge">Tienda solidaria</span>
+            <h2 class="tienda-titulo">Úsalo con orgullo.<br>Ellos lo sienten.</h2>
+            <p class="tienda-sub">Cada producto financia directamente el rescate,
+                la atención médica y el amor diario que nuestros animales necesitan.</p>
+        </div>
+        <div class="tienda-content">
+            <div class="tienda-visual">
+                <div class="tienda-img-frame">
+                    <div class="tienda-glow"></div>
+                    <img src="assets/12.png" alt="Productos del refugio" class="tienda-img"
+                        onerror="this.style.background='linear-gradient(135deg,#2a2040,#1a1530)';this.removeAttribute('src')">
+                    <div class="tienda-tag">🐾 Hecho con amor</div>
+                </div>
+            </div>
+            <div class="tienda-panel">
+                <div class="tienda-cta-card">
+                    <p class="tienda-body">Tu compra tiene un impacto real. El 100% de
+                        las ganancias se destina directamente al cuidado de nuestros animales rescatados.</p>
+                    <a href="shop.html" class="tienda-btn">
+                        <span>Explorar tienda</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+                <div class="tienda-productos-grid">
+                    <div class="producto-card"><span class="producto-card-emoji">👜</span><span class="producto-card-nombre">Tote bag</span><span class="producto-card-precio">Desde S/ 25</span></div>
+                    <div class="producto-card"><span class="producto-card-emoji">☕</span><span class="producto-card-nombre">Taza cerámica</span><span class="producto-card-precio">Desde S/ 30</span></div>
+                    <div class="producto-card"><span class="producto-card-emoji">👕</span><span class="producto-card-nombre">Camiseta</span><span class="producto-card-precio">Desde S/ 45</span></div>
+                    <div class="producto-card"><span class="producto-card-emoji">📎</span><span class="producto-card-nombre">Accesorios</span><span class="producto-card-precio">Desde S/ 15</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================= NEXA ========================= -->
+<section id="nexa" class="nexa-section">
+    <div class="nexa-top-wave">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,0 L1440,0 L1440,30 Q1080,90 720,60 Q360,30 0,80 Z" fill="#1a1530"/>
+        </svg>
+    </div>
+    <div class="nexa-bg-shapes" aria-hidden="true">
+        <div class="nexa-shape nexa-shape-1"></div>
+        <div class="nexa-shape nexa-shape-2"></div>
+        <div class="nexa-shape nexa-shape-3"></div>
+    </div>
+    <div class="nexa-inner reveal-section">
+        <div class="nexa-grid">
+            <div class="nexa-text">
+                <div class="nexa-made-by"><span class="nexa-dot"></span>Esta web fue hecha por</div>
+                <div class="nexa-logo-wrap">
+                    <img src="assets/nexa.png" alt="Nexa" class="nexa-logo-img" onerror="this.style.display='none'">
+                    <h2 class="nexa-brand">Nexa</h2>
+                </div>
+                <p class="nexa-tagline">Tecnología al servicio<br>del bien común.</p>
+                <p class="nexa-body">Somos una ONG que empodera a personas y organizaciones
+                    con proyectos sociales mediante el uso de la tecnología.
+                    Diseñamos y construimos webs como esta de manera
+                    <strong>totalmente gratuita</strong>, y capacitamos a los
+                    equipos en su uso para que puedan crecer de forma autónoma.</p>
+                <div class="nexa-pills">
+                    <div class="nexa-pill"><span class="nexa-pill-icon">💻</span><span>Webs gratuitas</span></div>
+                    <div class="nexa-pill"><span class="nexa-pill-icon">🎓</span><span>Capacitación incluida</span></div>
+                    <div class="nexa-pill"><span class="nexa-pill-icon">🤝</span><span>Proyectos sociales</span></div>
+                </div>
+                <a href="#" class="nexa-btn">
+                    <span>Conoce nuestros proyectos</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+            <div class="nexa-visual">
+                <div class="nexa-hero-img-wrap">
+                    <img src="assets/banner.png" alt="Tecnología social Nexa" />
+                </div>
+                <div class="nexa-card-stack">
+                    <div class="nexa-card nexa-card-main">
+                        <div class="nexa-card-glow"></div>
+                        <div class="nexa-card-header">
+                            <div class="nexa-card-avatar">
+                                <img src="assets/nexa.png" alt="Equipo Nexa" onerror="this.style.display='none'">
+                            </div>
+                            <div><strong>Nexa ONG</strong><span>Tecnología social</span></div>
+                        </div>
+                        <p class="nexa-card-quote">"Creemos que la tecnología no debe ser un privilegio.
+                            Cada organización social merece herramientas de primer nivel."</p>
+                        <div class="nexa-card-stats">
+                            <div class="nexa-cstat"><strong>12+</strong><span>Proyectos</span></div>
+                            <div class="nexa-cstat"><strong>100%</strong><span>Gratuito</span></div>
+                            <div class="nexa-cstat"><strong>∞</strong><span>Impacto</span></div>
+                        </div>
+                    </div>
+                    <div class="nexa-card nexa-card-float">
+                        <span class="nexa-float-icon">🚀</span>
+                        <div><strong>Tu proyecto</strong><span>podría ser el siguiente</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="nexa-bottom-wave">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,70 L1440,70 L1440,40 Q1080,0 720,30 Q360,60 0,10 Z" fill="#f5f3ff"/>
+        </svg>
+    </div>
+</section>
+
+<!-- ========================= FOOTER ========================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="assets/nexa.png" alt="Refugio" onerror="this.style.display='none'">
+                    <span class="footer-logo-text">Refugio</span>
+                </div>
+                <p class="footer-tagline-text">Cada vida merece una segunda oportunidad.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h4>Adopta</h4>
+                <ul>
+                    <li><a href="pets.html">Ver mascotas</a></li>
+                    <li><a href="#">Formulario</a></li>
+                    <li><a href="#historia">Logros</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Apoya</h4>
+                <ul>
+                    <li><a href="#donar">Donar</a></li>
+                    <li><a href="shop.html">Tienda solidaria</a></li>
+                    <li><a href="#donar">Apadrinar</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Nosotros</h4>
+                <ul>
+                    <li><a href="#nosotros">Nuestra historia</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Dirección</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Refugio. Todos los derechos reservados.</p>
+            <div class="footer-nexa-credit">
+                <span>Hecho con</span>
+                <span class="footer-heart">♥</span>
+                <span>por</span>
+                <a href="#" class="footer-nexa-link">
+                    <span class="footer-nexa-dot"></span>
+                    Nexa
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* =========================
+   NAV — sombra al hacer scroll
+========================= */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* =========================
+   REVEAL — secciones genéricas (.reveal-section)
+   Añade clase "visible" (hero+pet-stories) y "active" (content-section y resto)
+========================= */
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible', 'active');
+            revealObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal-section').forEach(el => revealObs.observe(el));
+
+/* =========================
+   REVEAL — pet cards (.reveal-card)
+========================= */
+const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            cardObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+document.querySelectorAll('.reveal-card').forEach(el => cardObs.observe(el));
+
+/* =========================
+   PARALLAX — imagen del hero
+========================= */
+const heroFrame = document.querySelector('.hero-image-frame img');
+if (heroFrame) {
+    window.addEventListener('scroll', () => {
+        heroFrame.style.transform =
+            `translateY(${window.scrollY * 0.04}px) scale(1.04)`;
+    }, { passive: true });
+}
+
+/* =========================
+   PARALLAX — section heading (content-section)
+========================= */
+const sectionHeading = document.querySelector('.section-heading');
+if (sectionHeading) {
+    window.addEventListener('scroll', () => {
+        const rect = sectionHeading.getBoundingClientRect();
+        sectionHeading.style.transform =
+            `translate3d(0, ${rect.top * 0.06}px, 0)`;
+    }, { passive: true });
+}
+</script>
+
+</body>
+</html>

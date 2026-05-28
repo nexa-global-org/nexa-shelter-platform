@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mascotas en Adopción · Refugio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sytleshop.css" />
+
+<style>
+/* =============================================
+   SKELETON + ERROR
+============================================= */
+
+@keyframes shimmer {
+  from { background-position: -600px 0; }
+  to   { background-position:  600px 0; }
+}
+
+.skeleton-box,
+.skeleton-line,
+.skeleton-btn {
+  background: linear-gradient(90deg, #f0ecff 25%, #e8e3fb 50%, #f0ecff 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+.pet-adopt-card--skeleton .skeleton-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+.skeleton-line        { height: 14px; margin-bottom: 10px; border-radius: 6px; }
+.skeleton-line--title { height: 20px; width: 55%; }
+.skeleton-line--short { width: 35%; }
+.skeleton-btn         { height: 42px; border-radius: 14px; }
+
+.data-error {
+  grid-column: 1 / -1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 12px;
+  padding: 3rem; text-align: center;
+  color: var(--text-muted, #66657a);
+}
+.data-error span   { font-size: 2.5rem; }
+.data-error p      { font-size: 0.95rem; line-height: 1.7; }
+.data-error button {
+  margin-top: 4px; padding: 0.6rem 1.4rem;
+  border: none; border-radius: 12px;
+  background: linear-gradient(135deg,#9146ff,#6d4cff);
+  color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+}
+
+/* =============================================
+   FILTROS
+============================================= */
+
+.pets-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.filters-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.filter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9998b0;
+}
+
+.filter-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(145,70,255,0.2);
+  background: transparent;
+  color: #66657a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: rgba(145,70,255,0.5);
+  color: #9146ff;
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #9146ff, #6d4cff);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* =============================================
+   GRID — 3 columnas desktop, adaptable
+============================================= */
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+  align-items: start;
+}
+
+/* =============================================
+   PET-ADOPT-CARD
+============================================= */
+
+.pet-adopt-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 28px;
+  border: 1px solid rgba(145,70,255,0.08);
+  box-shadow: 0 8px 24px rgba(80,60,140,0.08);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity   0.55s cubic-bezier(.19,1,.22,1),
+    transform 0.55s cubic-bezier(.19,1,.22,1),
+    box-shadow 0.45s ease;
+}
+.pet-adopt-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.pet-adopt-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 56px rgba(80,60,140,0.13);
+}
+
+/* ── Imagen ── */
+.pet-adopt-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f0eef8, #e8e5f4);
+  flex-shrink: 0;
+}
+.pet-adopt-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(.19,1,.22,1);
+}
+.pet-adopt-card:hover .pet-adopt-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* Badge de género */
+.pet-adopt-gender {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pet-adopt-gender.male {
+  background: rgba(255, 255, 255, 0.75);
+  color: #2a6ef5;
+  border: 1px solid rgba(100,160,255,0.35);
+}
+.pet-adopt-gender.female {
+  background: rgba(255, 255, 255, 0.75);
+  color: #e03c8a;
+  border: 1px solid rgba(255,100,160,0.35);
+}
+
+/* ── Cuerpo ── */
+.pet-adopt-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem 1.6rem 1.6rem;
+  gap: 0.5rem;
+}
+
+/* Meta: nombre + edad en la misma fila */
+.pet-adopt-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pet-adopt-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1e1d2a;
+  line-height: 1.1;
+  margin: 0;
+}
+.pet-adopt-age {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #9998b0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Badge de tamaño */
+.pet-adopt-size {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(145,70,255,0.08);
+  color: #7c3aed;
+}
+
+/* Descripción — 3 líneas máximo */
+.pet-adopt-desc {
+  font-size: 0.88rem;
+  color: #66657a;
+  line-height: 1.65;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Botón — siempre al fondo */
+.pet-adopt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.2rem;
+  margin-top: 0.8rem;
+  border-top: 1px solid rgba(145,70,255,0.08);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #9146ff, #6d4cff);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition:
+    transform 0.3s cubic-bezier(.19,1,.22,1),
+    box-shadow 0.3s ease;
+}
+.pet-adopt-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(145,70,255,0.32);
+}
+.pet-adopt-btn svg { flex-shrink: 0; }
+
+/* =============================================
+   PAGINACIÓN
+============================================= */
+
+.pets-pagination {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.pagination-arrow,
+.pagination-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(145,70,255,0.18);
+  background: #fff;
+  color: #66657a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.pagination-arrow:hover:not([disabled]),
+.pagination-num:hover:not(.active) {
+  border-color: rgba(145,70,255,0.45);
+  color: #9146ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(145,70,255,0.12);
+}
+
+.pagination-num.active {
+  background: linear-gradient(135deg, #9146ff, #6d4cff);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(145,70,255,0.28);
+}
+
+.pagination-arrow[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+  color: #9998b0;
+  font-size: 0.9rem;
+  padding: 0 0.2rem;
+  line-height: 40px;
+}
+
+.pagination-info {
+  width: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: #9998b0;
+  font-weight: 500;
+}
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+
+@media (max-width: 900px) {
+  .pets-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+  }
+}
+@media (max-width: 540px) {
+  .pets-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .pets-filters {
+    gap: 1rem;
+  }
+  .pagination-arrow,
+  .pagination-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-paw">🐾</div>
+    Refugio
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="pets.html" class="active">Adoptar</a></li>
+    <li><a href="shop.html">Tienda</a></li>
+    <li><a href="index.html#historia">Nosotros</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="index.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Volver al inicio</span>
+    </a>
+    <a href="index.html#donar" class="nav-donar">Donar 🤍</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="index.html">← Inicio</a>
+  <a href="pets.html">Adoptar</a>
+  <a href="shop.html">Tienda</a>
+  <a href="index.html#historia">Nosotros</a>
+  <a href="index.html#contacto">Contacto</a>
+  <a href="index.html#donar" class="nav-drawer-donar">Donar 🤍</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-dots"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Mascotas en adopción
+      </div>
+      <h1 class="hero-title">
+        Ellos esperan<br><em>un hogar</em>
+      </h1>
+      <p class="hero-sub">
+        Cada uno tiene una historia única. Encuéntralos,
+        conócelos y da el paso más importante de tu vida:
+        dale una familia a quien más lo necesita.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>4k+</strong><span>Rescatados</span></div>
+        <div class="hero-stat"><strong>100%</strong><span>Con vacunas</span></div>
+        <div class="hero-stat"><strong>∞</strong><span>Amor que dan</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="assets/fondos.jpg" alt="Mascotas del refugio"
+          onerror="this.style.background='linear-gradient(135deg,#ece9f6,#d8d3f0)';this.removeAttribute('src')">
+        <div class="hero-img-badge">🐾 Listos para adoptarse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MASCOTAS -->
+<section class="productos-section">
+  <div class="productos-inner">
+
+    <div class="section-label">
+      <h2>Encuéntra tu compañero</h2>
+      <p>Todos nuestros animales están vacunados, desparasitados y llenos de amor por dar.</p>
+    </div>
+
+    <!--
+      main.js inyecta aquí los botones de filtro
+      dinámicamente desde los valores únicos del Sheets.
+    -->
+    <div class="pets-filters"></div>
+
+    <!--
+      main.js detecta .pets-grid e inyecta
+      las cards de la página actual (máx. 12).
+      Muestra skeletons mientras carga.
+    -->
+    <div class="pets-grid"></div>
+
+    <!--
+      main.js inyecta aquí la paginación
+      tipo e-commerce: ← [1] [2] … [N] →
+    -->
+    <div class="pets-pagination"></div>
+
+  </div>
+</section>
+
+<!-- BANNER CTA -->
+<div class="cta-banner reveal-section">
+  <div class="cta-banner-text">
+    <h3>¿Quieres apoyar<br>sin adoptar?</h3>
+    <p>Compra en nuestra tienda solidaria o dona directamente. Cada sol va al cuidado de nuestros animales.</p>
+  </div>
+  <a href="shop.html" class="cta-banner-btn">
+    Ver tienda solidaria
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<section>
+  <div class="nexa-bottom-wave">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,70 L1440,70 L1440,40 Q1080,0 720,30 Q360,60 0,10 Z" fill="#f5f0ff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="assets/nexa.png" alt="Refugio" onerror="this.style.display='none'">
+                    <span class="footer-logo-text">Refugio</span>
+                </div>
+                <p class="footer-tagline-text">Cada vida merece una segunda oportunidad.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h4>Adopta</h4>
+                <ul>
+                    <li><a href="pets.html">Ver mascotas</a></li>
+                    <li><a href="#">Formulario</a></li>
+                    <li><a href="#historia">Logros</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Apoya</h4>
+                <ul>
+                    <li><a href="#donar">Donar</a></li>
+                    <li><a href="shop.html">Tienda solidaria</a></li>
+                    <li><a href="#donar">Apadrinar</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Nosotros</h4>
+                <ul>
+                    <li><a href="#nosotros">Nuestra historia</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Dirección</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Refugio. Todos los derechos reservados.</p>
+            <div class="footer-nexa-credit">
+                <span>Hecho con</span>
+                <span class="footer-heart">♥</span>
+                <span>por</span>
+                <a href="#" class="footer-nexa-link">
+                    <span class="footer-nexa-dot"></span>
+                    Nexa
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JS: config primero, luego main -->
+<script src="config.js"></script>
+<script src="main.js"></script>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    drawer.classList.toggle('open');
+  });
+
+  const bannerObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('active');
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal-section').forEach(el => bannerObs.observe(el));
+</script>
+
+</body>
+</html>

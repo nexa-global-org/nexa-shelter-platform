@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tienda Solidaria · Refugio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sytleshop.css" />
+
+<style>
+/* =============================================
+   SKELETON + ERROR
+============================================= */
+
+@keyframes shimmer {
+  from { background-position: -600px 0; }
+  to   { background-position:  600px 0; }
+}
+
+.skeleton-box,
+.skeleton-line,
+.skeleton-btn {
+  background: linear-gradient(90deg, #f0ecff 25%, #e8e3fb 50%, #f0ecff 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+.prod-card--skeleton .skeleton-box { width: 100%; aspect-ratio: 4 / 3; }
+.skeleton-line          { height: 14px; margin-bottom: 10px; border-radius: 6px; }
+.skeleton-line--title   { height: 20px; width: 65%; }
+.skeleton-line--short   { width: 45%; }
+.skeleton-line--price   { height: 22px; width: 80px; }
+.skeleton-btn           { height: 38px; width: 110px; border-radius: 12px; }
+.prod-card--skeleton .prod-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-top: 12px;
+}
+
+.data-error {
+  grid-column: 1 / -1;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 12px;
+  padding: 3rem; text-align: center;
+  color: var(--text-muted, #66657a);
+}
+.data-error span   { font-size: 2.5rem; }
+.data-error p      { font-size: 0.95rem; line-height: 1.7; }
+.data-error button {
+  margin-top: 4px; padding: 0.6rem 1.4rem;
+  border: none; border-radius: 12px;
+  background: var(--gradient-primary, linear-gradient(135deg,#9146ff,#6d4cff));
+  color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+}
+
+/* =============================================
+   GRID DE PRODUCTOS — 3 columnas en desktop
+============================================= */
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8, 2rem);
+  align-items: start;          /* evita que el grid estire las cards */
+}
+
+/* =============================================
+   PROD-CARD — tamaño y forma uniformes
+
+   Técnica:
+   · flex column → empuja .prod-footer al fondo
+   · La imagen tiene aspect-ratio fijo → siempre
+     el mismo alto sin importar la resolución
+   · .prod-desc tiene -webkit-line-clamp → corta
+     en 3 líneas, todas las cards quedan iguales
+   · .prod-footer siempre pegado abajo con mt:auto
+============================================= */
+
+.prod-card {
+  /* Estructura */
+  display: flex;
+  flex-direction: column;
+
+  /* Apariencia */
+  background: var(--white, #fff);
+  border-radius: var(--radius-lg, 28px);
+  border: 1px solid var(--purple-bg-08, rgba(145,70,255,0.08));
+  box-shadow: var(--shadow-sm, 0 8px 24px rgba(80,60,140,0.08));
+  overflow: hidden;
+
+  /* Reveal — empieza invisible, main.js añade .visible */
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity   0.5s var(--ease, cubic-bezier(.19,1,.22,1)),
+    transform 0.5s var(--ease, cubic-bezier(.19,1,.22,1)),
+    box-shadow 0.5s ease;
+}
+
+.prod-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.prod-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md, 0 18px 52px -8px rgba(80,60,140,0.13));
+}
+
+/* ── Imagen ── */
+.prod-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;   /* altura fija y proporcional en todas las cards */
+  overflow: hidden;
+  background: var(--gradient-card-bg, linear-gradient(160deg,#f0eef8,#e8e5f4));
+  flex-shrink: 0;
+}
+
+.prod-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease, cubic-bezier(.19,1,.22,1));
+}
+
+.prod-card:hover .prod-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* ── Cuerpo ── */
+.prod-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;               /* ocupa todo el espacio sobrante */
+  padding: var(--space-6, 1.5rem);
+  gap: var(--space-3, 0.75rem);
+}
+
+/* Nombre */
+.prod-name {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #1e1d2a);
+  line-height: 1.2;
+}
+
+/* Descripción — siempre 3 líneas, nunca más */
+.prod-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted, #66657a);
+  line-height: 1.65;
+  flex: 1;               /* empuja el footer hacia abajo */
+
+  /* Recorte a 3 líneas */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Footer (precio + botón) — siempre al fondo */
+.prod-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+  margin-top: auto;       /* pega el footer abajo pase lo que pase */
+  padding-top: var(--space-4, 1rem);
+  border-top: 1px solid var(--purple-bg-08, rgba(145,70,255,0.08));
+}
+
+.prod-price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.prod-price span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft, #9998b0);
+}
+
+.prod-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary, #1e1d2a);
+}
+
+/* Botón Consultar */
+.prod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-2xs, 16px);
+  background: var(--gradient-primary, linear-gradient(135deg,#9146ff,#6d4cff));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s var(--ease, cubic-bezier(.19,1,.22,1)),
+    box-shadow 0.3s ease;
+}
+
+.prod-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(145,70,255,0.32);
+}
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+
+/* Tablet → 2 columnas */
+@media (max-width: 900px) {
+  .productos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6, 1.5rem);
+  }
+}
+
+/* Móvil → 1 columna */
+@media (max-width: 540px) {
+  .productos-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5, 1.25rem);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-paw">🐾</div>
+    Refugio
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="pets.html">Adoptar</a></li>
+    <li><a href="shop.html" class="active">Tienda</a></li>
+    <li><a href="index.html#historia">Nosotros</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="index.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Volver al inicio</span>
+    </a>
+    <a href="index.html#donar" class="nav-donar">Donar 🤍</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="index.html">← Inicio</a>
+  <a href="pets.html">Adoptar</a>
+  <a href="shop.html">Tienda</a>
+  <a href="index.html#historia">Nosotros</a>
+  <a href="index.html#contacto">Contacto</a>
+  <a href="index.html#donar" class="nav-drawer-donar">Donar 🤍</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-dots"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Tienda solidaria
+      </div>
+      <h1 class="hero-title">
+        Compra con<br><em>propósito</em>
+      </h1>
+      <p class="hero-sub">
+        Cada producto que eliges financia rescates, vacunas
+        y el hogar temporal de quienes más lo necesitan.
+        Moda con alma.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>100%</strong><span>Al refugio</span></div>
+        <div class="hero-stat"><strong>4k+</strong><span>Vidas salvadas</span></div>
+        <div class="hero-stat"><strong>∞</strong><span>Impacto real</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="assets/fondos.jpg" alt="Productos del refugio"
+          onerror="this.style.background='linear-gradient(135deg,#ece9f6,#d8d3f0)';this.removeAttribute('src')">
+        <div class="hero-img-badge">🐾 Hecho con amor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos-section">
+  <div class="productos-inner">
+
+    <div class="section-label">
+      <h2>Productos solidarios</h2>
+      <p>Cada pieza está hecha con cariño y financia directamente el cuidado de nuestros animales.</p>
+    </div>
+
+    <!-- main.js inyecta las cards aquí -->
+    <div class="productos-grid"></div>
+
+  </div>
+</section>
+
+<!-- BANNER CTA -->
+<div class="cta-banner reveal-section">
+  <div class="cta-banner-text">
+    <h3>¿Quieres adoptar<br>en lugar de comprar?</h3>
+    <p>Más de 40 peluditos esperan un hogar. Conoce su historia y da el paso más importante de tu vida.</p>
+  </div>
+  <a href="pets.html" class="cta-banner-btn">
+    Ver mascotas en adopción
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</div>
+
+<section>
+  <div class="nexa-bottom-wave">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,70 L1440,70 L1440,40 Q1080,0 720,30 Q360,60 0,10 Z" fill="#f5f0ff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="assets/nexa.png" alt="Refugio" onerror="this.style.display='none'">
+                    <span class="footer-logo-text">Refugio</span>
+                </div>
+                <p class="footer-tagline-text">Cada vida merece una segunda oportunidad.</p>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="footer-social" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links-group">
+                <h4>Adopta</h4>
+                <ul>
+                    <li><a href="pets.html">Ver mascotas</a></li>
+                    <li><a href="#">Formulario</a></li>
+                    <li><a href="#historia">Logros</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Apoya</h4>
+                <ul>
+                    <li><a href="#donar">Donar</a></li>
+                    <li><a href="shop.html">Tienda solidaria</a></li>
+                    <li><a href="#donar">Apadrinar</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-group">
+                <h4>Nosotros</h4>
+                <ul>
+                    <li><a href="#nosotros">Nuestra historia</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Dirección</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2026 Refugio. Todos los derechos reservados.</p>
+            <div class="footer-nexa-credit">
+                <span>Hecho con</span>
+                <span class="footer-heart">♥</span>
+                <span>por</span>
+                <a href="#" class="footer-nexa-link">
+                    <span class="footer-nexa-dot"></span>
+                    Nexa
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JS: config primero, luego main -->
+<script src="config.js"></script>
+<script src="main.js"></script>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    drawer.classList.toggle('open');
+  });
+
+  const bannerObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('active');
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal-section').forEach(el => bannerObs.observe(el));
+</script>
+
+</body>
+</html>
